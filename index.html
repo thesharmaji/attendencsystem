@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Camera Attendance System</h1>
+            <p class="header-subtitle">Mark your attendance using device camera</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Camera Section -->
+            <section class="camera-section card">
+                <div class="card__body">
+                    <h2>Camera Controls</h2>
+                    
+                    <div class="form-group">
+                        <label for="nameInput" class="form-label">Enter Your Name</label>
+                        <input type="text" id="nameInput" class="form-control" placeholder="Your full name" required>
+                    </div>
+
+                    <div class="camera-container">
+                        <video id="videoElement" class="video-feed" width="640" height="480" autoplay muted></video>
+                        <canvas id="photoCanvas" class="hidden" width="640" height="480"></canvas>
+                    </div>
+
+                    <div class="camera-controls">
+                        <button id="startCameraBtn" class="btn btn--primary">Start Camera</button>
+                        <button id="markAttendanceBtn" class="btn btn--secondary" disabled>Mark Attendance</button>
+                    </div>
+
+                    <div id="cameraStatus" class="status-message"></div>
+                    
+                    <div id="capturedPhotoPreview" class="photo-preview hidden">
+                        <h3>Last Captured Photo</h3>
+                        <img id="previewImage" src="" alt="Captured photo" class="preview-img">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Attendance Records Section -->
+            <section class="attendance-section card">
+                <div class="card__body">
+                    <h2>Attendance Records</h2>
+                    <div class="attendance-stats">
+                        <span class="stat">Total Records: <strong id="totalRecords">0</strong></span>
+                        <span class="stat">Today: <strong id="todayRecords">0</strong></span>
+                    </div>
+                    
+                    <div id="attendanceList" class="attendance-list">
+                        <div class="empty-state">
+                            <p>No attendance records yet. Start by marking your first attendance!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Attendance Marked Successfully!</h3>
+            </div>
+            <div class="modal-body">
+                <p>Your attendance has been recorded with timestamp.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="closeModalBtn" class="btn btn--primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
